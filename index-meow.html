@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#242a25">
+<title>Komorebi — A Little Café of Kindness</title>
+<style>
+  :root{
+    --ink:#272c26;--muted:#77796d;--paper:#eee9dc;--cream:#f7f3e9;
+    --olive:#66715b;--olive-dark:#414b3e;--wood:#8b684d;--line:#d5cdbd;
+    --gold:#c2a477;--shadow:0 22px 60px #151b1720;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit}
+  .site-shell{max-width:1500px;margin:auto;padding:22px clamp(14px,3vw,42px) 26px}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:9px 2px 20px;border-bottom:1px solid var(--line);
+    font-family:Arial,sans-serif;
+  }
+  .wordmark{display:flex;align-items:center;gap:12px;letter-spacing:.18em;font-size:.78rem;font-weight:700}
+  .mark{width:34px;height:34px;border:1px solid var(--olive);border-radius:50%;display:grid;place-items:center;color:var(--olive);font-family:Georgia,serif;font-size:19px}
+  .top-meta{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase}
+  .open-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#82916d;margin-right:7px;vertical-align:middle}
+  .intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;padding:29px 2px 22px}
+  .eyebrow{font:600 .65rem/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+  h1{font-weight:400;font-size:clamp(2.1rem,5vw,4.15rem);letter-spacing:-.055em;line-height:.98;margin:0}
+  h1 em{font-weight:400;color:var(--olive);font-style:italic}
+  .intro-note{max-width:255px;color:var(--muted);font-size:.9rem;line-height:1.6;margin:0 0 4px}
+  .room{
+    height:min(700px,72vw);min-height:490px;max-height:690px;position:relative;overflow:hidden;
+    isolation:isolate;border:1px solid #c9c0af;box-shadow:var(--shadow);
+    background:
+      linear-gradient(180deg,#d8d8c8 0%,#e6e0d1 45%,#d8c7ae 45.2%,#d8c7ae 100%);
+  }
+  /* Large shoji window and garden */
+  .garden-window{
+    position:absolute;left:6%;top:7%;width:31%;height:37%;
+    background:linear-gradient(180deg,#c4d0c1 0%,#d9ddca 66%,#b8c4a6 67%,#a5b392 100%);
+    border:10px solid #8c765f;box-shadow:inset 0 0 0 2px #e9ddc9;z-index:0;
+  }
+  .garden-window:before,.garden-window:after{content:"";position:absolute;background:#8c765f}
+  .garden-window:before{left:49%;top:0;width:5px;height:100%}
+  .garden-window:after{left:0;top:51%;height:5px;width:100%}
+  .garden-silhouette{position:absolute;inset:0;overflow:hidden;opacity:.48}
+  .garden-silhouette:before{content:"";position:absolute;left:5%;bottom:8%;width:38%;height:42%;background:#768b6e;border-radius:60% 60% 0 0;box-shadow:130px 8px 0 -15px #71866b,220px 18px 0 -25px #819174}
+  .garden-silhouette:after{content:"";position:absolute;left:18%;bottom:0;width:3px;height:90%;background:#78896d;transform:rotate(25deg);box-shadow:26px -8px 0 #78896d,53px 18px 0 #78896d}
+  .window-lamp{position:absolute;right:9%;top:8%;font: .62rem Arial,sans-serif;letter-spacing:.2em;color:#7c7767;text-transform:uppercase}
+  .wall-art{
+    position:absolute;right:8%;top:9%;width:17%;height:26%;min-width:100px;
+    border:7px solid #967b5e;background:#e8dfcd;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px #51453618;z-index:0;
+  }
+  .wall-art span{font-size:clamp(2.2rem,5vw,4rem);color:#65735d;font-style:italic}
+  .shelf{position:absolute;right:5%;top:40%;width:23%;height:9%;border-bottom:9px solid #987654;z-index:1}
+  .shelf:before{content:"";position:absolute;bottom:8px;left:8%;width:15%;height:40px;background:#9b8062;box-shadow:53px -4px 0 -2px #78846a,106px 1px 0 -4px #b18e69}
+  .floor-line{position:absolute;left:0;right:0;top:55%;height:1px;background:#b7a58b;opacity:.65}
+  .counter{
+    position:absolute;left:4%;bottom:0;width:30%;height:25%;min-width:190px;
+    background:#987454;border-top:9px solid #b28c67;z-index:2;box-shadow:0 -4px 15px #5e49351a;
+  }
+  .counter:before{content:"";position:absolute;left:0;right:0;top:15px;height:100%;background:repeating-linear-gradient(90deg,#87664a 0 48px,#906e50 49px 51px)}
+  .counter-label{position:absolute;z-index:3;top:30%;left:0;width:100%;text-align:center;color:#f2e8d5;font:600 .68rem Arial,sans-serif;letter-spacing:.25em}
+  .counter-cup{position:absolute;z-index:3;right:13%;top:-34px;width:42px;height:30px;background:#eee5d4;border-radius:4px 4px 12px 12px;box-shadow:inset 0 -5px #d0c1a8}
+  .counter-cup:after{content:"";position:absolute;right:-10px;top:6px;width:12px;height:13px;border:3px solid #eee5d4;border-left:0;border-radius:0 10px 10px 0}
+  .plant{position:absolute;right:4%;bottom:0;z-index:2;font-size:clamp(2.4rem,5vw,4.5rem);filter:saturate(.55)}
+  .round-table{position:absolute;left:49%;top:49%;width:142px;height:83px;border-radius:50%;background:#9b7656;border:7px solid #806047;z-index:2;box-shadow:0 13px 0 -4px #72543f}
+  .round-table:before{content:"";position:absolute;top:15px;left:40px;width:37px;height:24px;border-radius:3px 3px 10px 10px;background:#eee6d7;box-shadow:inset 0 -5px #cbbda6}
+  .round-table:after{content:"";position:absolute;top:20px;left:76px;width:13px;height:3px;background:#eee6d7;transform:rotate(18deg)}
+  .floor-mat{position:absolute;right:12%;bottom:8%;width:33%;height:23%;border-radius:50%;background:#b9b59e;border:1px solid #a39d84;opacity:.8;z-index:0}
+  .room-caption{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;
+    color:#5c5d50;background:#f5f0e4dd;border:1px solid #c9bea9;
+    padding:8px 14px;font: .65rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  }
+  /* Individually moving illustrated cats */
+  .cat{
+    position:absolute;width:clamp(78px,9vw,112px);height:clamp(86px,10vw,120px);
+    border:0;background:transparent;padding:0;cursor:pointer;z-index:4;
+    transform-origin:50% 80%;touch-action:manipulation;
+  }
+  .cat:hover{filter:drop-shadow(0 5px 5px #433c2b38)}
+  .cat:focus-visible{outline:2px solid var(--olive);outline-offset:5px;border-radius:12px}
+  .cat-name{
+    position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);
+    color:#45493f;font:600 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+    white-space:nowrap;padding:4px 7px;background:#f4efe2dd;border:1px solid #c9c0ad;
+  }
+  .cat svg{width:100%;height:100%;overflow:visible}
+  .cat.walk .figure{animation:soft-step .42s ease-in-out infinite alternate}
+  .cat.walk .tail{animation:tail-sway 1.2s ease-in-out infinite alternate;transform-origin:75% 72%}
+  .cat.sit .figure{transform:translateY(7px) scaleY(.94)}
+  .cat.sleep .figure{transform:translateY(13px) scaleY(.78) rotate(-7deg)}
+  .cat.sleep .eyes{opacity:0}
+  .cat.sleep .sleep-mark{opacity:1}
+  .cat.play{animation:play-hop .65s ease-in-out infinite alternate}
+  .sleep-mark{opacity:0}
+  @keyframes soft-step{to{transform:translateY(-3px)}}
+  @keyframes tail-sway{to{transform:rotate(12deg)}}
+  @keyframes play-hop{to{translate:0 -10px;rotate:4deg}}
+  .cat-shadow{fill:#6f5c48;opacity:.14}
+  .message-overlay{
+    display:none;position:fixed;inset:0;background:#1d241fcc;z-index:30;
+    align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px);
+  }
+  .message-overlay.open{display:flex}
+  .message-card{
+    width:min(470px,100%);background:var(--cream);border:1px solid #b6a58c;
+    padding:38px clamp(24px,6vw,48px) 32px;position:relative;text-align:center;
+    box-shadow:0 25px 90px #10151066;animation:reveal .28s ease-out;
+  }
+  .message-card:before{content:"";position:absolute;inset:8px;border:1px solid #d8cdb9;pointer-events:none}
+  @keyframes reveal{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .message-kicker{font:600 .62rem Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin-bottom:19px}
+  .message-cat{width:76px;height:76px;margin:0 auto 13px}
+  .message-cat svg{width:100%;height:100%}
+  .message-card h2{font-size:2rem;font-weight:400;margin:0 0 15px;letter-spacing:-.03em}
+  .message-card p{font-size:1.05rem;line-height:1.75;color:#66665a;margin:0 auto 24px;max-width:340px}
+  .message-rule{width:38px;height:1px;background:var(--gold);margin:0 auto 21px}
+  .close-btn{
+    border:1px solid var(--olive);background:var(--olive);color:#fff;
+    padding:11px 20px;font:600 .68rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  }
+  .close-btn:hover{background:var(--olive-dark)}
+  .bottom-note{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 2px 0;
+    color:#79796e;font: .65rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  }
+  @media(max-width:650px){
+    .site-shell{padding:12px 10px 18px}.topbar{padding-bottom:14px}
+    .top-meta{gap:9px;font-size:.58rem}.intro{grid-template-columns:1fr;padding:24px 2px 17px}
+    .intro-note{max-width:360px;font-size:.82rem}.room{height:74vh;min-height:500px}
+    .garden-window{left:4%;width:38%;height:30%}.wall-art{right:5%;width:19%;height:22%}
+    .shelf{top:35%;width:27%}.counter{width:37%;min-width:145px;height:21%}
+    .round-table{left:43%;top:50%;transform:scale(.8)}
+    .plant{right:2%;font-size:2.7rem}.floor-mat{right:5%;width:40%}
+    .cat{width:78px;height:86px}.room-caption{font-size:.56rem;bottom:11px}
+    .bottom-note{font-size:.57rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="site-shell">
+  <header class="topbar">
+    <div class="wordmark"><span class="mark">木</span><span>KOMOREBI CAFÉ</span></div>
+    <div class="top-meta"><span><i class="open-dot"></i>Open today</span><span>Kindness, served daily</span></div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <div class="eyebrow">A quiet corner for kind words</div>
+      <h1>Stay a while.<br><em>Leave a little lighter.</em></h1>
+    </div>
+    <p class="intro-note">The cats have been keeping something lovely for you. Wander through, meet them, and see what they have to say.</p>
+  </section>
+
+  <main class="room" id="room" aria-label="Interactive Japanese-inspired cat café">
+    <div class="garden-window"><div class="garden-silhouette"></div></div>
+    <div class="window-lamp">庭 · little garden</div>
+    <div class="wall-art"><span>静</span></div>
+    <div class="shelf"></div>
+    <div class="floor-line"></div>
+    <div class="floor-mat"></div>
+    <div class="round-table"></div>
+    <div class="counter"><span class="counter-label">KOMOREBI · COFFEE</span><span class="counter-cup"></span></div>
+    <div class="plant">♧</div>
+    <div class="room-caption">Select a cat to discover a note</div>
+  </main>
+
+  <footer class="bottom-note">
+    <span>☼ A small pause in a busy day</span>
+    <span id="resident-count">Five residents · all gently wandering</span>
+    <span>Made with care</span>
+  </footer>
+</div>
+
+<div class="message-overlay" id="message-overlay" role="dialog" aria-modal="true" aria-labelledby="message-title">
+  <section class="message-card">
+    <div class="message-kicker">A note, kept just for you</div>
+    <div class="message-cat" id="message-cat"></div>
+    <h2 id="message-title">Mochi</h2>
+    <div class="message-rule"></div>
+    <p id="message-copy"></p>
+    <button class="close-btn" id="close-message">Return to the café</button>
+  </section>
+</div>
+
+<script>
+/*
+  CUSTOMIZE YOUR KUDOS:
+  Change each cat's name and message below. Add more cat objects if you like.
+  Keep the color values as hex codes.
+*/
+const catData = [
+  {name:"AMELIA", coat:"#d2b99a", cream:"#f0e5d3", accent:"#9b795c", message:"the first time we met was in the academic abyss vc and from that day till today i have enjoyed your company. tu kaafi cool hai but kabhi kabhi problems share karna bhi sikh lee.rahi baat neet ki wo toh tu easily crack kardegi just continue the hard work and try karenge same clg mai aane ki. and mai tujhe bully nahi karta yaar. I ENJOY TALKING TO YOU"},
+  {name:"ANSHIK", coat:"#4b4b45", cream:"#e4dfd2", accent:"#292c28", message:"BROTHER FROM ANOTHER MOTHER, you are cool but not more than me hahahahah. its very fun playing roblox and cobblemon with you. i hope ham neet ke baad bhi aise hi games enjoy kare BEST WISHES FOR YOUR FUTURE BROTHER"},
+  {name:"AAFRIN", coat:"#c88d59", cream:"#f0d5b2", accent:"#9e643e", message:"BHOOTNI you are too good to be true. teri company ke liye thanks hamesha. tere doubts ke wajah se mere comcept bhi revise hojate hai. I WISH YOU PROSPERITY AND HAPPINESS IN LIFE. I HOPE WE WILL MEET AGAIN IN FUTURE. BEST WISHES FOR YOUR FUTURE"},
+  {name:"SHIVI", coat:"#b8b4a9", cream:"#f0eee5", accent:"#89877e", message:"YOU ARE A VERY MAJOR RESON I ENJOYED 2026. wo ek invite was the best think and uske liye mai tujhe jitna thanks bolu kaam hai, you are good person and dont let other people ruin you. I WISH YOU ALL THE BEST FOR NEET AND 2027"},
+  {name:"COOKIE", coat:"#eee6d8", cream:"#fffaf0", accent:"#a79c8b", message:"Yo cookie you are simply AWESOME AND CHARISTMATIC, i am greatful to have you as my friend and also i am sorry for that day, and dont let difficult situation ruin your ultimate goal its just a matter of time which will pass and then you will have the greatest achievement of your life. I WISH YOU ALLT HE BEST FOR 2027"},
+  {name:"ANNIE", coat:"#eee6d8", cream:"#fffaf0", accent:"#a79c8b", message:"we didnt talk too much but you are one my fav person to study along. thanks for the company you provided to me while studying. i wish you all the best for your future and hope you achieve all your dreams. keep in touch"},
+  {name:"MAPLE SYRUP", coat:"#b8a0d1", cream:"#f5e9ff", accent:"#8c6bb1", message:"sry mujhe apka naam nahi pata so i had to write the discord name. DI YOU ARE TRULY AMAZING. the amount of stuff you do is crazy and you are so talented to top it off. I HOPE 2027 BRING A LOT OF MORE OPPURTUNITIES FOR YOU AND I WISH YOU ALL THE BEST FOR YOUR FUTURE. KEEP SHINING"},
+  {name:"SHILI", coat:"#e8a4ad", cream:"#ffe5e9", accent:"#c56e7c", message:"YOU BROTHER YOU AMAZING MEN, you are also hardworking and talented. i enjoy playing roblox and you are too good at every game you touch. I HOPE YOU WILL HAVE A BRIGHT FUTURE AND I WISH YOU ALL THE BEST FOR YOUR FUTURE. KEEP SHINING"},
+  {name:"GIGI", coat:"#eee6d8", cream:"#fffaf0", accent:"#a79c8b", message:"HELLO GIGI we havent talked much. you are a really sweet person and thoda sa crazy also but thats great thing about you. I HOPE YOU WILL BECOME A GREAT LAWYER AND mere cases mei help kardena please"},
+
+{name:"ALEXANDRA", coat:"#b8a0d1", cream:"#f5e9ff", accent:"#8c6bb1", message:"HELLO KIDDO IT WAS GOOD TO HAVE YOU AS A FRIEND. you are a mazing person and dont stress too much about your exams you will ace it. i hope the best for you in 2027"},
+
+{name:"MOKSH", coat:"#e8a4ad", cream:"#ffe5e9", accent:"#c56e7c", message:"BROTHER, its nice to have your company hamara humor bhi kaafi match hota hai so its awesome and anshik ki taang keechne mai maja aata hai tere sath. BEST WISHES FOR YOUR FUTURE AND I HOPE YOU WILL HAVE A BRIGHT FUTURE. KEEP SHINING"},
+{name:"ANSHIKA", coat:"#b8a0d1", cream:"#f5e9ff", accent:"#8c6bb1", message:" we havent talked much but YOU ARE VERY GENTLE AND NICE SOUL. thanks for giving me a good competition in every event. i hope you will have a bright future and i wish you all the best for your future. KEEP SHINING"},
+
+];
+
+const room = document.getElementById("room");
+const overlay = document.getElementById("message-overlay");
+const residents = [];
+let roomWidth = 0, roomHeight = 0, previousTime = 0;
+const random = (min,max) => Math.random()*(max-min)+min;
+
+// A short, soft meow synthesized in the browser (no extra audio file needed).
+let meowAudioContext;
+function playMeow(){
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    meowAudioContext ||= new AudioContextClass();
+    const ctx = meowAudioContext;
+    if (ctx.state === "suspended") ctx.resume();
+
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1250, now);
+    filter.Q.value = 1.1;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.16, now + 0.045);
+    gain.gain.exponentialRampToValueAtTime(0.075, now + 0.19);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    const voice = ctx.createOscillator();
+    voice.type = "sawtooth";
+    voice.frequency.setValueAtTime(540, now);
+    voice.frequency.exponentialRampToValueAtTime(820, now + 0.13);
+    voice.frequency.exponentialRampToValueAtTime(430, now + 0.46);
+    voice.connect(filter);
+    voice.start(now);
+    voice.stop(now + 0.5);
+
+    const harmony = ctx.createOscillator();
+    const harmonyGain = ctx.createGain();
+    harmony.type = "sine";
+    harmony.frequency.setValueAtTime(1080, now);
+    harmony.frequency.exponentialRampToValueAtTime(860, now + 0.46);
+    harmonyGain.gain.value = 0.22;
+    harmony.connect(harmonyGain);
+    harmonyGain.connect(filter);
+    harmony.start(now);
+    harmony.stop(now + 0.5);
+  } catch (error) {
+    console.warn("Meow sound could not be played:", error);
+  }
+}
+
+function illustration(cat){
+  return `<svg viewBox="0 0 120 126" aria-hidden="true">
+    <ellipse class="cat-shadow" cx="59" cy="111" rx="34" ry="6"/>
+    <g class="tail">
+      <path d="M83 88 C107 91 111 71 99 64 C91 59 86 67 92 72" fill="none" stroke="${cat.coat}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M83 88 C107 91 111 71 99 64" fill="none" stroke="${cat.accent}" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g class="figure">
+      <!-- body -->
+      <path d="M27 91 C24 72 38 62 59 64 C82 64 94 77 91 98 C89 109 78 111 59 110 C39 111 29 106 27 91Z" fill="${cat.coat}" stroke="${cat.accent}" stroke-width="1.8"/>
+      <path d="M43 105 C45 94 54 90 65 92 C76 94 81 101 80 109" fill="${cat.cream}" opacity=".9"/>
+      <!-- ears and head -->
+      <path d="M27 48 L29 17 Q30 12 35 17 L51 32 Q61 29 70 33 L88 17 Q94 13 95 21 L96 51" fill="${cat.coat}" stroke="${cat.accent}" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M35 24 L36 39 L46 34 M81 35 L90 23 L89 41" fill="none" stroke="${cat.cream}" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="61" cy="56" rx="37" ry="31" fill="${cat.coat}" stroke="${cat.accent}" stroke-width="1.8"/>
+      <!-- face markings -->
+      <path d="M35 54 Q40 49 46 54 M75 54 Q81 49 86 54" fill="none" stroke="${cat.accent}" stroke-width="1.3" opacity=".55"/>
+      <g class="eyes">
+        <path d="M43 56 Q48 61 53 56 M68 56 Q73 61 78 56" fill="none" stroke="#34352f" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <path d="M57 64 Q61 68 65 64" fill="none" stroke="#795c50" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M60 60 L64 60 L62 63Z" fill="#a96f69"/>
+      <path d="M38 65 L19 62 M39 70 L20 73 M83 65 L102 62 M83 70 L102 73" fill="none" stroke="${cat.accent}" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
+      <!-- paws -->
+      <path d="M35 97 Q29 102 35 108 Q42 111 48 106 M72 106 Q79 112 86 106 Q89 101 83 97" fill="none" stroke="${cat.accent}" stroke-width="1.5"/>
+    </g>
+    <g class="sleep-mark" fill="#737c69" font-family="Georgia,serif" font-style="italic">
+      <text x="91" y="28" font-size="15">z</text><text x="102" y="17" font-size="11">z</text>
+    </g>
+  </svg>`;
+}
+
+function setTarget(r){
+  const marginX = 12, marginY = Math.min(145,roomHeight*.25);
+  r.targetX = random(marginX,Math.max(marginX+1,roomWidth-105));
+  r.targetY = random(marginY,Math.max(marginY+1,roomHeight-118));
+  r.speed = random(.035,.075); // pixels per millisecond
+  r.state = "walk";
+  r.el.className = "cat walk";
+  r.el.style.transform = `scaleX(${r.targetX < r.x ? -1 : 1})`;
+}
+
+function createCat(cat,index){
+  const el = document.createElement("button");
+  el.className = "cat walk";
+  el.type = "button";
+  el.setAttribute("aria-label",`Read ${cat.name}'s kudos note`);
+  el.innerHTML = `<span class="cat-name">${cat.name}</span>${illustration(cat)}`;
+  room.appendChild(el);
+  const r = {cat,el,x:random(30,Math.max(31,roomWidth-120)),y:random(150,Math.max(151,roomHeight-130)),state:"walk",stateUntil:0};
+  residents.push(r);
+  setTarget(r);
+  el.addEventListener("click",()=>{
+    r.state="sit";r.stateUntil=performance.now()+1600;el.className="cat sit";
+    document.getElementById("message-title").textContent=cat.name;
+    document.getElementById("message-copy").textContent=cat.message;
+    document.getElementById("message-cat").innerHTML=illustration(cat);
+    overlay.classList.add("open");
+    playMeow();
+    document.getElementById("close-message").focus();
+  });
+}
+
+function choosePause(r,now){
+  const chance=Math.random();
+  if(chance<.30){r.state="sit";r.stateUntil=now+random(1800,4300);r.el.className="cat sit";}
+  else if(chance<.48){r.state="sleep";r.stateUntil=now+random(3500,7000);r.el.className="cat sleep";}
+  else if(chance<.66){r.state="play";r.stateUntil=now+random(900,1700);r.el.className="cat play";}
+  else setTarget(r);
+}
+
+function animate(now){
+  const dt=previousTime ? Math.min(now-previousTime,40) : 16;
+  previousTime=now;
+  const rect=room.getBoundingClientRect();
+  roomWidth=rect.width;roomHeight=rect.height;
+  for(const r of residents){
+    if(r.state!=="walk"){
+      if(now>=r.stateUntil)setTarget(r);
+      continue;
+    }
+    const dx=r.targetX-r.x,dy=r.targetY-r.y,dist=Math.hypot(dx,dy);
+    if(dist<2){choosePause(r,now);continue;}
+    const step=Math.min(dist,r.speed*dt);
+    r.x+=(dx/dist)*step;r.y+=(dy/dist)*step;
+    r.el.style.left=`${r.x}px`;
+    r.el.style.top=`${r.y}px`;
+    r.el.style.transform=`scaleX(${dx<0?-1:1})`;
+    r.el.style.zIndex=String(4+Math.round(r.y/100));
+  }
+  requestAnimationFrame(animate);
+}
+
+function resize(){
+  const rect=room.getBoundingClientRect();roomWidth=rect.width;roomHeight=rect.height;
+  residents.forEach(r=>{
+    r.x=Math.min(r.x,roomWidth-108);r.y=Math.min(r.y,roomHeight-120);
+    r.el.style.left=`${r.x}px`;r.el.style.top=`${r.y}px`;
+    setTarget(r);
+  });
+}
+
+function closeNote(){
+  overlay.classList.remove("open");
+}
+document.getElementById("close-message").addEventListener("click",closeNote);
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeNote();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))closeNote();});
+window.addEventListener("resize",resize);
+
+catData.forEach(createCat);
+document.getElementById("resident-count").textContent=`${catData.length} residents · all gently wandering`;
+resize();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
